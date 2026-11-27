@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '../../components/PageHeader';
 import { Placeholder } from '../../components/Placeholder';
+import { InstagramHandles } from '../../components/InstagramHandles';
 
 export const metadata: Metadata = { title: 'About — Moshe Rosenfeld' };
 
@@ -22,6 +23,7 @@ export default function AboutPage() {
           </p>
           <Placeholder label="Your story" hint="How you started, what drives the music, what’s next. Two short paragraphs." />
           <Placeholder label="Pull quote" hint="One line in your own words, or from a fan or collaborator." />
+          <InstagramHandles />
         </div>
       </section>
       <section className="page-block" aria-labelledby="moments-title">

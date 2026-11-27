@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHeader } from '../../components/PageHeader';
+import { Bandsintown } from '../../components/Bandsintown';
+import { InstagramHandles } from '../../components/InstagramHandles';
+import { site, bandsintownUrl } from '../../data/site';
 
 export const metadata: Metadata = { title: 'Live — Moshe Rosenfeld' };
 
-// Replace these rows with real shows. Remove them all to show the "no dates" message.
+// Placeholder rows, shown only until a Bandsintown ID is set in src/data/site.ts.
+// Once it is, shows come straight from Bandsintown and this list is ignored.
 const shows: { date: string; venue: string; city: string; tickets?: string }[] = [
   { date: 'Date', venue: 'Venue name', city: 'City, State', tickets: '#' },
   { date: 'Date', venue: 'Venue name', city: 'City, State', tickets: '#' },
@@ -16,8 +20,17 @@ export default function LivePage() {
     <div className="page">
       <PageHeader title="Live" intro="Concerts, community events and simchas." />
       <section className="page-block" aria-labelledby="dates-title">
-        <h2 id="dates-title" className="title-3">Upcoming shows</h2>
-        {shows.length ? (
+        <div className="dates-head">
+          <h2 id="dates-title" className="title-3">Upcoming shows</h2>
+          {bandsintownUrl && (
+            <a className="btn btn-line-dark btn-small" href={bandsintownUrl} target="_blank" rel="noreferrer">
+              Follow on Bandsintown
+            </a>
+          )}
+        </div>
+        {site.bandsintown ? (
+          <Bandsintown />
+        ) : shows.length ? (
           <table className="shows is-placeholder">
             <thead>
               <tr>
@@ -49,6 +62,13 @@ export default function LivePage() {
         ) : (
           <p className="dates-empty">No public dates announced yet. Follow on Instagram to hear first.</p>
         )}
+      </section>
+      <section className="page-block split" aria-labelledby="announce-title">
+        <h2 id="announce-title" className="title-3">Hear about shows first</h2>
+        <div>
+          <p>New dates go up on Instagram before anywhere else.</p>
+          <InstagramHandles />
+        </div>
       </section>
       <section className="page-block book-band" aria-labelledby="book-title">
         <h2 id="book-title" className="title-3">Book Moshe for your event</h2>

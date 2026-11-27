@@ -2,7 +2,9 @@ import { Hero } from '../components/Hero';
 import { Discography } from '../components/Discography';
 import { ContactForm } from '../components/ContactForm';
 import Link from 'next/link';
-import { site } from '../data/site';
+import { site, instagramUrl } from '../data/site';
+import { Bandsintown } from '../components/Bandsintown';
+import { InstagramHandles } from '../components/InstagramHandles';
 
 const services = [
   ['Production', 'Pop and electronic records with live instruments and detailed arrangements.'],
@@ -54,7 +56,16 @@ export default function Page() {
             Live
           </h2>
           <div className="dates">
-            <p className="dates-empty">No public dates announced yet. Follow on Instagram to hear first.</p>
+            {site.bandsintown ? (
+              <>
+                <Bandsintown limit={3} />
+                <p className="dates-more">
+                  <Link href="/live/">All dates</Link>
+                </p>
+              </>
+            ) : (
+              <p className="dates-empty">No public dates announced yet. Follow on Instagram to hear first.</p>
+            )}
             <div className="dates-book">
               <p>
                 <strong>Book Moshe for your event.</strong> Concerts, weddings, bar mitzvahs and community events,
@@ -79,9 +90,15 @@ export default function Page() {
                   Join the WhatsApp channel
                 </Ext>
               )}
-              <Ext href={site.instagram} className={`btn ${site.whatsapp ? 'btn-line' : 'btn-butter'}`}>
-                Follow @moshe_rosenfeld19
-              </Ext>
+              {site.instagramAccounts.map((a, i) => (
+                <Ext
+                  key={a.handle}
+                  href={instagramUrl(a.handle)}
+                  className={`btn ${i === 0 && !site.whatsapp ? 'btn-butter' : 'btn-line'}`}
+                >
+                  Follow @{a.handle}
+                </Ext>
+              ))}
               <Ext href={site.tiktok} className="btn btn-line">
                 TikTok
               </Ext>

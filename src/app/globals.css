@@ -916,6 +916,101 @@ textarea {
   }
 }
 
+/* ---------- instagram + bandsintown ---------- */
+
+.nav-ig {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+}
+.nav-ig svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.nav-ig:hover {
+  color: var(--red);
+}
+@media (max-width: 62rem) {
+  .nav-right a.nav-ig {
+    display: grid;
+  }
+}
+
+.ig-handles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+}
+.ig-handles a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+.ig-handles a:hover .ig-handle {
+  text-decoration: underline;
+}
+.ig-handles a:hover {
+  color: var(--red);
+}
+.ig-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  flex: none;
+}
+.ig-label {
+  font-weight: 400;
+  color: var(--navy-2);
+}
+.ig-on-dark a:hover {
+  color: var(--butter);
+}
+.ig-on-dark .ig-label {
+  color: #a9b8d6;
+}
+.ig-plain {
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.ig-plain a {
+  font-weight: 400;
+}
+.ig-plain .ig-icon {
+  display: none;
+}
+
+.dates-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.dates-more {
+  margin: 1rem 0 0;
+  font-weight: 600;
+}
+.bit {
+  border-top: 3px solid var(--red);
+  padding-top: 0.5rem;
+  min-height: 6rem;
+}
+/* keep Bandsintown's injected markup in the site's type and button style */
+.bit .bit-widget {
+  font-family: var(--sans) !important;
+}
+.bit .bit-widget .bit-button,
+.bit .bit-widget .bit-offers,
+.bit .bit-widget .bit-rsvp {
+  border-radius: 0 !important;
+  font-weight: 600 !important;
+}
+
 /* ---------- inner pages ---------- */
 
 .page {
@@ -1222,5 +1317,15 @@ textarea {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* small phones: Contact lives in the Menu, keep the Instagram icon */
+@media (max-width: 30rem) {
+  .nav-right .nav-cta {
+    display: none;
+  }
+  .nav {
+    gap: 0.5rem;
   }
 }

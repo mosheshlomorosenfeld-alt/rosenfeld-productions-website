@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { site } from '../data/site';
 import { pages } from './SiteHeader';
+import { InstagramHandles } from './InstagramHandles';
+import { bandsintownUrl } from '../data/site';
 
 export function Footer() {
   const social = [
-    ['Instagram', site.instagram],
     ['TikTok', site.tiktok],
+    ['Bandsintown', bandsintownUrl],
     ['YouTube', site.youtube],
     ['WhatsApp channel', site.whatsapp],
   ].filter(([, url]) => url);
@@ -20,6 +22,7 @@ export function Footer() {
         ))}
         <Link href="/contact/">Contact</Link>
       </nav>
+      <InstagramHandles className="ig-on-dark" />
       <nav className="footer-links footer-social" aria-label="Follow">
         {social.map(([name, url]) => (
           <a key={name} href={url} target="_blank" rel="noreferrer">

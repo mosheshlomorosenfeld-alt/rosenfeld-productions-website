@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from 'react';
 import { site } from '../data/site';
+import { InstagramHandles } from './InstagramHandles';
 
 // The site is static (GitHub Pages), so a form-to-email service does the sending.
 // FormSubmit needs no account: the first submission sends an activation email to the
@@ -83,9 +84,7 @@ export function ContactForm({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
           <div>
             <dt>Instagram</dt>
             <dd>
-              <a href={site.instagram} target="_blank" rel="noreferrer">
-                @moshe_rosenfeld19
-              </a>
+              <InstagramHandles className="ig-plain" />
             </dd>
           </div>
           <div>
