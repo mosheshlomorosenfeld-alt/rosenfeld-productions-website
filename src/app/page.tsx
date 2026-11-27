@@ -116,9 +116,14 @@ export default function Page() {
               Jersey. Through Rosenfeld Productions, I help other artists and events sound like that too, in the
               room or remotely.
             </p>
-            <Link href="/contact/" className="btn btn-red">
-              Start a project
-            </Link>
+            <div className="studio-actions">
+              <Link href="/contact/" className="btn btn-red">
+                Start a project
+              </Link>
+              <Ext href={instagramUrl('rosenfeld_productions')} className="btn btn-line-dark">
+                @rosenfeld_productions
+              </Ext>
+            </div>
           </div>
           <dl className="services">
             {services.map(([name, text]) => (

@@ -7,7 +7,10 @@ export const site = {
   instagram: 'https://www.instagram.com/moshe_rosenfeld19/',
   // Every Instagram account to show on the site. The first one is the main artist account.
   // Add more lines, e.g. { handle: 'rosenfeldproductions', label: 'Rosenfeld Productions' }.
-  instagramAccounts: [{ handle: 'moshe_rosenfeld19', label: 'Moshe Rosenfeld' }],
+  instagramAccounts: [
+    { handle: 'moshe_rosenfeld19', label: 'Moshe Rosenfeld' },
+    { handle: 'rosenfeld_productions', label: 'Rosenfeld Productions' },
+  ],
   // Bandsintown artist ID from your artist page URL: bandsintown.com/a/12345678-moshe-rosenfeld → 'id_12345678'.
   // While empty, the Live page shows the placeholder show list instead of the live feed.
   bandsintown: '',

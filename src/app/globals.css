@@ -1329,3 +1329,23 @@ textarea {
     gap: 0.5rem;
   }
 }
+
+.studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.ig-plain a {
+  display: grid;
+  gap: 0;
+  line-height: 1.35;
+}
+.ig-plain .ig-label {
+  font-size: 0.9rem;
+}
+.ig-plain li + li {
+  margin-top: 0.4rem;
+}
+.contact-direct .ig-handle {
+  overflow-wrap: normal;
+}
