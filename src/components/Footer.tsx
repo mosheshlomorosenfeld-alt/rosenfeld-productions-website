@@ -1,1 +1,17 @@
-export function Footer(){return <footer className="border-t border-white/10 px-6 py-16 md:px-12"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row"><div><div className="text-2xl font-black">ROSENFELD PRODUCTIONS</div><p className="mt-2 text-sm text-mist">Music production · vocals · songwriting</p></div><div className="flex flex-wrap gap-6 text-xs font-bold"><a href="https://www.instagram.com/moshe_rosenfeld19/" target="_blank" rel="noreferrer">INSTAGRAM</a><a href="https://www.tiktok.com/@moshe_rosenfeld19" target="_blank" rel="noreferrer">TIKTOK</a><a href="#contact" className="text-acid">CONTACT FORM</a></div></div><p className="mx-auto mt-12 max-w-7xl text-xs text-mist">© {new Date().getFullYear()} Rosenfeld Productions. All rights reserved.</p></footer>}
+export function Footer() {
+  return (
+    <footer className="footer">
+      <p className="footer-mark">Rosenfeld Productions</p>
+      <nav className="footer-links" aria-label="Social">
+        <a href="https://www.instagram.com/moshe_rosenfeld19/" target="_blank" rel="noreferrer">
+          Instagram
+        </a>
+        <a href="https://www.tiktok.com/@moshe_rosenfeld19" target="_blank" rel="noreferrer">
+          TikTok
+        </a>
+        <a href="mailto:mosheybc11@gmail.com">Email</a>
+      </nav>
+      <p className="footer-legal">© {new Date().getFullYear()} Rosenfeld Productions</p>
+    </footer>
+  );
+}

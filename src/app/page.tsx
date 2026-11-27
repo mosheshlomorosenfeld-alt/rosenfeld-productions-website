@@ -1,28 +1,162 @@
-import {Hero} from '../components/Hero';
-import {Discography} from '../components/Discography';
-import {MediaWall} from '../components/MediaWall';
-import {StudioBooking} from '../components/StudioBooking';
-import {SocialFeed} from '../components/SocialFeed';
-import {ContactForm} from '../components/ContactForm';
-import {Footer} from '../components/Footer';
+import { Hero } from '../components/Hero';
+import { Discography } from '../components/Discography';
+import { ContactForm } from '../components/ContactForm';
+import { Footer } from '../components/Footer';
 
-const pillars=[['01','ARTIST DEVELOPMENT','From first voice memo to a finished identity, building records around the artist instead of forcing every artist into the same template.'],['02','PRODUCTION','Modern pop, electronic movement, live instruments and detailed arrangements designed to feel alive after the first listen.'],['03','VOCALS','Performance coaching, comping, editing and vocal production focused on character, emotion and clarity.'],['04','SONGWRITING','Hooks, toplines and lyrics developed collaboratively until the song has something real to say.']];
-const process=['DISCOVER','WRITE','BUILD','RECORD','REFINE','RELEASE'];
+const services = [
+  {
+    name: 'Production',
+    text: 'Modern pop and electronic records with live instruments and detailed arrangements, built to still feel alive on the fiftieth listen.',
+  },
+  {
+    name: 'Songwriting',
+    text: 'Hooks, toplines and lyrics written with you until the song has something real to say.',
+  },
+  {
+    name: 'Vocals',
+    text: 'Performance coaching, comping, editing and vocal production that keeps the character in the voice.',
+  },
+  {
+    name: 'Artist development',
+    text: 'From the first voice memo to a finished identity, with records built around the artist rather than a template.',
+  },
+  {
+    name: 'Live and events',
+    text: 'Music and sound production for concerts, weddings and bar mitzvahs, planned like a release so the night lands.',
+  },
+];
 
-export default function Page(){return <main className="overflow-hidden"><nav className="fixed top-0 z-40 flex w-full items-center justify-between border-b border-white/5 bg-[#0b0c0d]/80 px-5 py-5 backdrop-blur-xl md:px-12"><a href="#top" className="text-xs font-black tracking-[.22em]">ROSENFELD<span className="ml-2 font-normal text-white/35">PRODUCTIONS</span></a><div className="hidden gap-5 text-[10px] tracking-[.18em] text-mist md:flex"><a href="#catalog">MUSIC</a><a href="#profile">PROFILE</a><a href="#services">SERVICES</a><a href="#social">SOCIAL</a><a href="#booking">BOOK</a><a href="#contact" className="rounded-full border border-[#d7ff4f]/40 px-4 py-2 text-acid">CONTACT</a></div></nav><div id="top"><Hero/></div>
+const process = [
+  { step: 'Discover', text: 'What the song is about and who it’s for.' },
+  { step: 'Write', text: 'Melody, hook and lyric until it sings on its own.' },
+  { step: 'Build', text: 'Arrangement, drums, synths and sound design.' },
+  { step: 'Record', text: 'Vocals and live parts, comped and tuned.' },
+  { step: 'Refine', text: 'Edits, balance and the last ten percent.' },
+  { step: 'Release', text: 'Masters, visuals and the rollout plan.' },
+];
 
-<section className="border-y border-white/10 bg-[#101112] px-6 py-10 md:px-12"><div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 text-center md:grid-cols-4"><div><b className="text-3xl font-black">20+</b><p className="mt-1 text-[9px] tracking-[.18em] text-mist">RELEASES & PROJECTS</p></div><div><b className="text-3xl font-black">3</b><p className="mt-1 text-[9px] tracking-[.18em] text-mist">CORE DISCIPLINES</p></div><div><b className="text-3xl font-black">∞</b><p className="mt-1 text-[9px] tracking-[.18em] text-mist">IDEAS IN PROGRESS</p></div><div><b className="text-3xl font-black">NJ</b><p className="mt-1 text-[9px] tracking-[.18em] text-mist">BASED · WORKING REMOTELY</p></div></div></section>
+const photos = [
+  'https://images.unsplash.com/photo-1598387993281-cecf8b71a8f8?auto=format&fit=crop&w=900&q=80',
+  'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=80',
+  'https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=80',
+];
 
-<Discography/>
+export default function Page() {
+  return (
+    <>
+      <header className="nav">
+        <a href="#top" className="nav-mark">
+          Rosenfeld Productions
+        </a>
+        <nav aria-label="Sections" className="nav-links">
+          <a href="#music">Music</a>
+          <a href="#services">Services</a>
+          <a href="#studio">Studio</a>
+          <a href="#contact" className="nav-cta">
+            Contact
+          </a>
+        </nav>
+      </header>
 
-<section id="profile" className="border-y border-white/10 bg-[#e8e3da] px-6 py-28 text-[#171816] md:px-12"><div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[.75fr_1.5fr]"><div><p className="text-xs font-black tracking-[.3em] text-[#625d54]">THE SONIC PROFILE</p><div className="mt-8 h-px w-full bg-black/15"/><p className="mt-6 max-w-xs text-sm leading-7 text-black/55">Rosenfeld Productions sits between the immediacy of a songwriter&apos;s room and the precision of modern production.</p></div><div><h2 className="max-w-4xl text-5xl font-black leading-[.88] tracking-[-.06em] md:text-8xl">BUILT FOR THE MOMENT<br/><span className="font-serif font-normal italic">after you press play.</span></h2><p className="mt-9 max-w-2xl text-lg leading-8 text-black/65">Moshe Rosenfeld is a singer, songwriter and producer creating emotionally direct music with pop instinct and electronic energy. The approach is simple: protect what makes an artist different, then make it hit harder.</p><div className="mt-12 grid gap-8 border-t border-black/15 pt-8 md:grid-cols-3"><div><b className="text-xs tracking-[.16em]">DIGITAL DETAIL</b><p className="mt-3 text-sm leading-6 text-black/55">Logic Pro workflows, synthesis, programmed drums and modern vocal editing.</p></div><div><b className="text-xs tracking-[.16em]">HUMAN PERFORMANCE</b><p className="mt-3 text-sm leading-6 text-black/55">Vocals, piano, guitar and arrangements that keep the imperfections worth hearing.</p></div><div><b className="text-xs tracking-[.16em]">RELEASE THINKING</b><p className="mt-3 text-sm leading-6 text-black/55">Records considered as songs, visuals, live moments and stories—not isolated files.</p></div></div></div></div></section>
+      <main id="main">
+        <div id="top">
+          <Hero />
+        </div>
 
-<section id="services" className="mx-auto max-w-7xl px-6 py-28 md:px-12"><div className="flex flex-col justify-between gap-8 md:flex-row md:items-end"><div><p className="text-xs tracking-[.35em] text-acid">WHAT HAPPENS HERE</p><h2 className="mt-5 text-6xl font-black tracking-[-.07em] md:text-8xl">MORE THAN<br/>A SESSION.</h2></div><p className="max-w-sm text-sm leading-7 text-mist">A flexible creative setup for artists who need one collaborator or a full production partner.</p></div><div className="mt-14 grid border-l border-t border-white/10 md:grid-cols-2">{pillars.map(([n,title,text])=><article key={n} className="group border-b border-r border-white/10 p-8 transition hover:bg-white/[.035] md:p-10"><div className="flex items-start justify-between"><span className="text-[10px] text-acid">{n}</span><span className="text-white/20 transition group-hover:text-acid">↗</span></div><h3 className="mt-16 text-3xl font-black tracking-[-.04em]">{title}</h3><p className="mt-4 max-w-md text-sm leading-7 text-mist">{text}</p></article>)}</div></section>
+        <Discography />
 
-<section className="border-y border-white/10 bg-[#12110f] px-6 py-20 md:px-12"><div className="mx-auto max-w-7xl"><p className="text-xs tracking-[.35em] text-[#d9bca7]">THE PROCESS</p><div className="mt-10 grid gap-0 border-l border-t border-white/10 sm:grid-cols-2 lg:grid-cols-6">{process.map((step,i)=><div key={step} className="border-b border-r border-white/10 p-5"><span className="text-[10px] text-white/30">0{i+1}</span><p className="mt-8 text-xs font-black tracking-[.14em]">{step}</p></div>)}</div></div></section>
+        <section className="paper" aria-labelledby="about-title">
+          <div className="paper-inner">
+            <h2 id="about-title" className="display-2">
+              Pop instinct, electronic energy
+            </h2>
+            <div className="paper-body">
+              <p className="lede">
+                Moshe Rosenfeld is a singer, songwriter and producer making emotionally direct music: modern Jewish
+                EDM, pop and rave records meant to live beyond the first listen. Twenty-plus releases and projects
+                in, the approach hasn’t changed. Protect what makes an artist different, then make it hit harder.
+              </p>
+              <dl className="pillars">
+                <div>
+                  <dt>Digital detail</dt>
+                  <dd>Logic Pro workflows, synthesis, programmed drums and modern vocal editing.</dd>
+                </div>
+                <div>
+                  <dt>Human performance</dt>
+                  <dd>Vocals, piano, guitar and arrangements that keep the imperfections worth hearing.</dd>
+                </div>
+                <div>
+                  <dt>Release thinking</dt>
+                  <dd>Every record planned as a song, a visual, a live moment and a story.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
 
-<SocialFeed/><MediaWall/>
+        <section id="services" className="section" aria-labelledby="services-title">
+          <div className="section-head">
+            <h2 id="services-title" className="display-2">
+              What we can make together
+            </h2>
+            <p className="section-note">One collaborator for a single part, or a full production partner.</p>
+          </div>
+          <ul className="services">
+            {services.map((s) => (
+              <li key={s.name}>
+                <h3>{s.name}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-<section className="mx-auto max-w-7xl px-6 py-28 md:px-12"><p className="text-xs tracking-[.35em] text-acid">SELECT A DIRECTION</p><div className="mt-8 grid gap-4 md:grid-cols-3"><a href="#booking" className="group min-h-72 border border-white/10 p-8 hover:bg-[#171914]"><span className="text-[10px] text-mist">01</span><h3 className="mt-24 text-4xl font-black">START A RECORD.</h3><p className="mt-4 text-sm text-mist">Production, writing and vocals from idea to release-ready master.</p></a><a href="#booking" className="group min-h-72 border border-white/10 bg-[#d7ff4f] p-8 text-black"><span className="text-[10px] text-black/50">02</span><h3 className="mt-24 text-4xl font-black">BOOK THE ROOM.</h3><p className="mt-4 text-sm text-black/60">Bring the song. Build the session around what it needs.</p></a><a href="#contact" className="group min-h-72 border border-white/10 p-8 hover:bg-[#201713]"><span className="text-[10px] text-mist">03</span><h3 className="mt-24 text-4xl font-black">TALK BUSINESS.</h3><p className="mt-4 text-sm text-mist">Features, collaborations, sync opportunities and creative partnerships.</p></a></div></section>
+        <section className="section arrangement" aria-labelledby="process-title">
+          <h2 id="process-title" className="display-2">
+            How a record gets made
+          </h2>
+          <ol className="ruler">
+            {process.map((p, i) => (
+              <li key={p.step} style={{ ['--i' as string]: i }}>
+                <span className="ruler-bar" aria-hidden="true">
+                  {i * 8 + 1}
+                </span>
+                <span className="ruler-clip">
+                  <strong>{p.step}</strong>
+                  <span>{p.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-<StudioBooking/><ContactForm/><Footer/></main>}
+        <section id="studio" className="section studio" aria-labelledby="studio-title">
+          <div className="studio-copy">
+            <h2 id="studio-title" className="display-2">
+              TABC Studio 1600
+            </h2>
+            <p className="lede">
+              Sessions run in New Jersey or remotely. Follow along for new music, studio clips and performances.
+            </p>
+            <p className="studio-handles">
+              <a href="https://www.instagram.com/moshe_rosenfeld19/" target="_blank" rel="noreferrer">
+                Instagram
+              </a>
+              <a href="https://www.tiktok.com/@moshe_rosenfeld19" target="_blank" rel="noreferrer">
+                TikTok
+              </a>
+            </p>
+          </div>
+          <div className="studio-photos">
+            {photos.map((src, i) => (
+              <img key={src} src={src} alt={`Studio photo ${i + 1}`} loading="lazy" />
+            ))}
+          </div>
+        </section>
+
+        <ContactForm />
+      </main>
+      <Footer />
+    </>
+  );
+}

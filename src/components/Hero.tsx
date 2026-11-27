@@ -1,3 +1,87 @@
 'use client';
-import {motion,useMotionValue,useSpring} from 'framer-motion';import {useEffect} from 'react';
-export function Hero(){const x=useMotionValue(0),y=useMotionValue(0),sx=useSpring(x),sy=useSpring(y);useEffect(()=>{const f=(e:PointerEvent)=>{x.set(e.clientX);y.set(e.clientY)};window.addEventListener('pointermove',f);return()=>window.removeEventListener('pointermove',f)},[x,y]);return <section className="relative min-h-screen overflow-hidden px-6 pb-24 pt-32 md:px-12"><motion.div style={{left:sx,top:sy}} className="glow pointer-events-none fixed z-0 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full"/><div className="grain"/><div className="relative z-10 mx-auto max-w-7xl"><motion.p initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} className="text-xs tracking-[.4em] text-acid">MOSHE ROSENFELD · ROSENFELD PRODUCTIONS</motion.p><motion.h1 initial={{opacity:0,y:80}} animate={{opacity:1,y:0}} transition={{duration:1}} className="mt-8 text-[18vw] font-black leading-[.7] tracking-[-.08em] md:text-[11rem]">MAKE<br/><span className="text-ember">SOUND</span><br/>MOVE.</motion.h1><p className="mt-8 max-w-xl text-lg leading-8 text-mist">A production house for records with momentum—music production, vocal performance and songwriting built for artists, stages and stories.</p><div className="mt-10 flex flex-wrap gap-3"><a href="#catalog" className="bg-acid px-6 py-4 text-xs font-black tracking-widest text-black">LISTEN TO CATALOG</a><a href="#booking" className="border border-white/20 px-6 py-4 text-xs font-black tracking-widest">BOOK STUDIO TIME</a></div></div></section>}
+
+import { useEffect, useRef } from 'react';
+import { useAudio } from './AudioProvider';
+import { tracks } from '../data/catalog';
+
+const LINES = ['Make', 'sound', 'move.'];
+const REST = { wdth: 72, wght: 760 };
+const PEAK = { wdth: 150, wght: 900 };
+const START = { wdth: 50, wght: 160 };
+
+export function Hero() {
+  const { playing, toggle, index, level } = useAudio();
+  const letters = useRef<HTMLSpanElement[]>([]);
+
+  useEffect(() => {
+    const els = letters.current.filter(Boolean);
+    const n = els.length;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const set = (el: HTMLSpanElement, wdth: number, wght: number) => {
+      el.style.fontVariationSettings = `'wdth' ${wdth.toFixed(1)}, 'wght' ${wght.toFixed(0)}`;
+    };
+    if (reduce) {
+      els.forEach((el) => set(el, REST.wdth, REST.wght));
+      return;
+    }
+    const born = performance.now();
+    let raf = 0;
+    const ease = (x: number) => 1 - Math.pow(1 - x, 4);
+    const frame = (now: number) => {
+      els.forEach((el, k) => {
+        const intro = ease(Math.min(1, Math.max(0, (now - born - k * 45) / 900)));
+        const e = level(k, n);
+        const wdth = START.wdth + (REST.wdth - START.wdth) * intro + (PEAK.wdth - REST.wdth) * e;
+        const wght = START.wght + (REST.wght - START.wght) * intro + (PEAK.wght - REST.wght) * e;
+        set(el, wdth, wght);
+      });
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, [level]);
+
+  let k = 0;
+  const current = tracks[index];
+
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" className="hero-type" aria-label="Make sound move.">
+        {LINES.map((line) => (
+          <span className="hero-line" key={line} aria-hidden="true">
+            {line.split('').map((ch) => {
+              const i = k++;
+              return (
+                <span
+                  key={i}
+                  ref={(el) => {
+                    if (el) letters.current[i] = el;
+                  }}
+                  className="hero-letter"
+                >
+                  {ch}
+                </span>
+              );
+            })}
+          </span>
+        ))}
+      </h1>
+
+      <div className="hero-foot">
+        <p className="hero-intro">
+          Moshe Rosenfeld writes, sings and produces pop with electronic energy. Rosenfeld Productions
+          brings that to your record, your session or your event, out of TABC Studio 1600 in New Jersey.
+        </p>
+        <div className="hero-actions">
+          <button className="btn btn-amber" onClick={() => toggle()} aria-pressed={playing}>
+            <span className={`play-glyph ${playing ? 'is-playing' : ''}`} aria-hidden="true" />
+            {playing ? `Pause ${current.title}` : `Play ${current.title}`}
+          </button>
+          <a className="btn btn-line" href="#contact">
+            Book a session
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

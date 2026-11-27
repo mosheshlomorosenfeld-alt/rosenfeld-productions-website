@@ -3,6 +3,16 @@
 import { FormEvent, useState } from 'react';
 
 const INBOX = 'mosheybc11@gmail.com';
+const KINDS = [
+  'Studio session',
+  'Full production',
+  'Songwriting',
+  'Feature vocals',
+  'Sync licensing',
+  'Concert or event',
+  'Wedding or bar mitzvah',
+  'Something else',
+];
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -10,65 +20,104 @@ export function ContactForm() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const name = String(form.get('name') || '');
-    const email = String(form.get('email') || '');
-    const subject = String(form.get('subject') || 'New Rosenfeld Productions inquiry');
-    const type = String(form.get('type') || 'General');
-    const message = String(form.get('message') || '');
-
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Inquiry type: ${type}`,
-      '',
-      message,
-    ].join('\n');
-
+    const get = (k: string) => String(form.get(k) || '').trim();
+    const kind = get('kind');
+    const subject = `${kind}: ${get('project') || 'new inquiry'}`;
+    const header = [`Name: ${get('name')}`, `Email: ${get('email')}`, `Looking for: ${kind}`];
+    if (get('when')) header.push(`Timing: ${get('when')}`);
+    const body = `${header.join('\n')}\n\n${get('message')}`;
     window.location.href = `mailto:${INBOX}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   }
 
   return (
-    <section id="contact" className="border-t border-white/10 bg-[#0d0e0f] px-6 py-24 md:px-12 md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 md:grid-cols-[.8fr_1.2fr]">
-        <div>
-          <p className="text-[10px] font-bold uppercase tracking-[.32em] text-[#b7b1a6]">Open line</p>
-          <h2 className="mt-5 max-w-lg text-5xl font-black leading-[.92] tracking-[-.055em] md:text-7xl">
-            HAVE A GOOD<br />
-            <span className="font-serif font-normal italic text-[#d8d0c2]">idea?</span>
-          </h2>
-          <p className="mt-7 max-w-md text-sm leading-7 text-[#99958e]">
-            Tell me what you are making, where it is at, and what you want it to become. No agency-speak required.
-          </p>
-          <div className="mt-10 border-t border-white/10 pt-5 text-xs text-[#77736d]">
-            <span className="uppercase tracking-[.18em]">Direct inbox</span>
-            <a className="mt-2 block text-[#eee9df] transition hover:text-[#d7ff4f]" href={`mailto:${INBOX}`}>{INBOX}</a>
+    <section id="contact" className="section contact" aria-labelledby="contact-title">
+      <div className="contact-side">
+        <h2 id="contact-title" className="display-2">
+          Tell me what you’re making
+        </h2>
+        <p className="lede">
+          A song idea, a half-finished session, a feature, a show or a simcha. Say where it is now and where you
+          want it to go, and I’ll reply with next steps and dates.
+        </p>
+        <dl className="contact-direct">
+          <div>
+            <dt>Email</dt>
+            <dd>
+              <a href={`mailto:${INBOX}`}>{INBOX}</a>
+            </dd>
           </div>
-        </div>
-
-        <form onSubmit={submit} className="rounded-[2px] border border-white/10 bg-[#131415] p-5 shadow-2xl md:p-8">
-          <div className="mb-7 flex items-center justify-between border-b border-white/10 pb-5">
-            <span className="text-[10px] font-bold uppercase tracking-[.24em] text-[#d7ff4f]">Project inquiry</span>
-            <span className="text-[10px] text-[#66635e]">01 / 01</span>
+          <div>
+            <dt>Instagram</dt>
+            <dd>
+              <a href="https://www.instagram.com/moshe_rosenfeld19/" target="_blank" rel="noreferrer">
+                @moshe_rosenfeld19
+              </a>
+            </dd>
           </div>
-
-          <div className="grid gap-5 md:grid-cols-2">
-            <label className="field"><span>Name</span><input required name="name" autoComplete="name" placeholder="Your name" /></label>
-            <label className="field"><span>Email</span><input required type="email" name="email" autoComplete="email" placeholder="you@email.com" /></label>
+          <div>
+            <dt>TikTok</dt>
+            <dd>
+              <a href="https://www.tiktok.com/@moshe_rosenfeld19" target="_blank" rel="noreferrer">
+                @moshe_rosenfeld19
+              </a>
+            </dd>
           </div>
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
-            <label className="field"><span>Project</span><input required name="subject" placeholder="Song, show, collaboration..." /></label>
-            <label className="field"><span>I'm looking for</span><select name="type" defaultValue="Production"><option>Production</option><option>Songwriting</option><option>Vocals</option><option>Performance</option><option>Collaboration</option><option>Other</option></select></label>
+          <div>
+            <dt>Studio</dt>
+            <dd>TABC Studio 1600, New Jersey. Remote sessions welcome.</dd>
           </div>
-          <label className="field mt-5"><span>Tell me about it</span><textarea required name="message" rows={7} placeholder="What are you working on? What do you need? What is the deadline?" /></label>
-
-          <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-sm text-[11px] leading-5 text-[#6e6b65]">Submitting opens your normal email app with the message already addressed and formatted.</p>
-            <button type="submit" className="shrink-0 rounded-full bg-[#e8e1d5] px-7 py-3 text-[10px] font-black uppercase tracking-[.18em] text-[#111] transition hover:-translate-y-0.5 hover:bg-[#d7ff4f]">Send inquiry ↗</button>
-          </div>
-          {sent && <p className="mt-4 text-xs text-[#d7ff4f]">Your email app should be opening now.</p>}
-        </form>
+        </dl>
       </div>
+
+      <form className="form" onSubmit={submit}>
+        <label className="field">
+          <span>Your name</span>
+          <input required name="name" autoComplete="name" />
+        </label>
+        <label className="field">
+          <span>Email</span>
+          <input required type="email" name="email" autoComplete="email" />
+        </label>
+        <fieldset className="field field-wide kinds">
+          <legend>What do you need?</legend>
+          <div className="kind-grid">
+            {KINDS.map((k, i) => (
+              <label key={k} className="kind">
+                <input type="radio" name="kind" value={k} defaultChecked={i === 0} required />
+                <span>{k}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <label className="field">
+          <span>Project name</span>
+          <input name="project" placeholder="Working title, artist or event" />
+        </label>
+        <label className="field">
+          <span>Timing</span>
+          <input name="when" placeholder="Release date, event date or “flexible”" />
+        </label>
+        <label className="field field-wide">
+          <span>Tell me about it</span>
+          <textarea
+            required
+            name="message"
+            rows={6}
+            placeholder="Links to demos, references you love, budget, anything that helps"
+          />
+        </label>
+        <div className="form-foot field-wide">
+          <button type="submit" className="btn btn-amber">
+            Send inquiry
+          </button>
+          <p className="form-note" aria-live="polite">
+            {sent
+              ? 'Your email app should open with the inquiry filled in. If it doesn’t, write to ' + INBOX + '.'
+              : 'Sending opens your email app with everything filled in.'}
+          </p>
+        </div>
+      </form>
     </section>
   );
 }
