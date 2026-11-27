@@ -20,7 +20,7 @@ const KINDS = [
   'Something else',
 ];
 
-type Status = 'idle' | 'sending' | 'sent' | 'error';
+type Status = 'idle' | 'sending' | 'sent' | 'activate' | 'error';
 
 export function ContactForm({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
   const [status, setStatus] = useState<Status>('idle');
@@ -55,6 +55,12 @@ export function ContactForm({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
+      // Before the inbox owner clicks FormSubmit's one-time "Activate Form" link, every send
+      // comes back as success:false with an activation message. That isn't a broken form.
+      if (/activat/i.test(String(data.message || ''))) {
+        setStatus('activate');
+        return;
+      }
       if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'Send failed');
       setReplyTo(get('email'));
       setStatus('sent');
@@ -156,7 +162,13 @@ export function ContactForm({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
               {status === 'sending' ? 'Sending…' : 'Send inquiry'}
             </button>
             <p className="form-note" aria-live="polite">
-              {status === 'error' ? (
+              {status === 'activate' ? (
+                <>
+                  <strong>One-time setup needed.</strong> FormSubmit just emailed an “Activate Form” link to{' '}
+                  {site.email} (check Spam and Promotions too). Click it, then send this again. Until then, email{' '}
+                  <a href={`mailto:${site.email}`}>{site.email}</a> directly.
+                </>
+              ) : status === 'error' ? (
                 <>
                   That didn’t send. Check your connection and try again, or email{' '}
                   <a href={`mailto:${site.email}`}>{site.email}</a> directly.
