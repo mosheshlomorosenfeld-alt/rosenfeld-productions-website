@@ -1,7 +1,7 @@
 import { Hero } from '../components/Hero';
 import { Discography } from '../components/Discography';
 import { ContactForm } from '../components/ContactForm';
-import { Footer } from '../components/Footer';
+import Link from 'next/link';
 import { site } from '../data/site';
 
 const services = [
@@ -23,30 +23,6 @@ function Ext({ href, children, className }: { href: string; children: React.Reac
 export default function Page() {
   return (
     <>
-      <a href="#music" className="announce">
-        <span>Mind Games is out now.</span> <u>Listen</u>
-      </a>
-
-      <header className="nav">
-        <nav aria-label="Sections" className="nav-left">
-          <a href="#music">Music</a>
-          <a href="#merch">Merch</a>
-          <a href="#live">Live</a>
-          <a href="#studio">Work with me</a>
-        </nav>
-        <a href="#top" className="nav-name">
-          {site.artist}
-        </a>
-        <nav aria-label="Social" className="nav-right">
-          <Ext href={site.instagram}>Instagram</Ext>
-          <Ext href={site.tiktok}>TikTok</Ext>
-          <a href="#contact" className="nav-cta">
-            Contact
-          </a>
-        </nav>
-      </header>
-
-      <main id="main">
         <div id="top">
           <Hero />
         </div>
@@ -65,9 +41,9 @@ export default function Page() {
                   Shop merch
                 </Ext>
               ) : (
-                <Ext href={site.instagram} className="btn btn-navy">
-                  Get drop alerts on Instagram
-                </Ext>
+                <Link href="/merch/" className="btn btn-navy">
+                  See the merch
+                </Link>
               )}
             </div>
           </div>
@@ -84,9 +60,9 @@ export default function Page() {
                 <strong>Book Moshe for your event.</strong> Concerts, weddings, bar mitzvahs and community events,
                 with full music production from Rosenfeld Productions.
               </p>
-              <a href="#contact" className="btn btn-navy">
+              <Link href="/contact/" className="btn btn-red">
                 Ask about a date
-              </a>
+              </Link>
             </div>
           </div>
         </section>
@@ -123,9 +99,9 @@ export default function Page() {
               Jersey. Through Rosenfeld Productions, I help other artists and events sound like that too, in the
               room or remotely.
             </p>
-            <a href="#contact" className="btn btn-navy">
+            <Link href="/contact/" className="btn btn-red">
               Start a project
-            </a>
+            </Link>
           </div>
           <dl className="services">
             {services.map(([name, text]) => (
@@ -138,8 +114,6 @@ export default function Page() {
         </section>
 
         <ContactForm />
-      </main>
-      <Footer />
     </>
   );
 }

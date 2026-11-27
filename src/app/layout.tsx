@@ -4,6 +4,8 @@ import '@fontsource-variable/instrument-sans/wdth.css';
 import './globals.css';
 import { AudioProvider } from '../components/AudioProvider';
 import { AudioPlayer } from '../components/AudioPlayer';
+import { SiteHeader } from '../components/SiteHeader';
+import { Footer } from '../components/Footer';
 
 export const metadata: Metadata = {
   title: 'Moshe Rosenfeld — Mind Games, out now',
@@ -23,7 +25,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <AudioProvider>
           <a className="skip" href="#main">Skip to content</a>
-          {children}
+          <SiteHeader />
+          <main id="main">{children}</main>
+          <Footer />
           <AudioPlayer />
         </AudioProvider>
       </body>

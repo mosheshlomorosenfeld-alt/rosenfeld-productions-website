@@ -3,7 +3,7 @@
 export const site = {
   artist: 'Moshe Rosenfeld',
   label: 'Rosenfeld Productions',
-  email: 'mosheybc11@gmail.com',
+  email: 'booking.mosherosenfeld@gmail.com', // shown on the site and where the contact form sends
   instagram: 'https://www.instagram.com/moshe_rosenfeld19/',
   tiktok: 'https://www.tiktok.com/@moshe_rosenfeld19',
   youtube: '', // e.g. 'https://www.youtube.com/@yourchannel'
