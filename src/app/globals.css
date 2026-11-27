@@ -1,10 +1,10 @@
 /* Moshe Rosenfeld — "Mind Games" era
    Each era gets its own palette, the way artist sites change with every album.
-   This one is built from Moshe's own light blue and yellow.
+   This one is built from Moshe's light blue, with navy, red and cobalt.
    sky     #CFE6F7  page
    cloud   #F6FAFE  raised surfaces, form fields
    sky-2   #9FCBEE  deeper blue panels
-   butter  #FFE15A  action, the "join" moments
+   cobalt  #2E5BFF  play, follow and merch: the bright, fun moments
    navy    #12244D  all type
    red     #D7263D  the call to act: book, contact, send, tickets
 */
@@ -13,7 +13,8 @@
   --sky: #cfe6f7;
   --cloud: #f6fafe;
   --sky-2: #9fcbee;
-  --butter: #ffe15a;
+  --cobalt: #2e5bff;
+  --cobalt-2: #1f45d6;
   --navy: #12244d;
   --navy-2: #3a4d78;
   --red: #d7263d;
@@ -66,8 +67,8 @@ textarea {
 }
 
 ::selection {
-  background: var(--butter);
-  color: var(--navy);
+  background: var(--cobalt);
+  color: #fff;
 }
 
 :focus-visible {
@@ -80,7 +81,8 @@ textarea {
   left: 1rem;
   top: -4rem;
   z-index: 100;
-  background: var(--butter);
+  background: var(--cobalt);
+  color: #fff;
   padding: 0.6rem 1rem;
   border-radius: 0.4rem;
   font-weight: 600;
@@ -275,8 +277,8 @@ textarea {
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* blue-to-yellow wash; the black-and-white photo multiplies into it */
-  background: linear-gradient(115deg, var(--sky-2) 0%, var(--sky) 45%, var(--butter) 100%);
+  /* blue-to-white wash; the black-and-white photo multiplies into it */
+  background: linear-gradient(115deg, var(--sky-2) 0%, var(--sky) 50%, #ffffff 100%);
 }
 .hero-photo img {
   width: 100%;
@@ -348,12 +350,12 @@ textarea {
   background: transparent;
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
-.btn-butter {
-  background: var(--butter);
-  color: var(--navy);
+.btn-cobalt {
+  background: var(--cobalt);
+  color: #fff;
 }
-.btn-butter:hover {
-  background: #fff08f;
+.btn-cobalt:hover {
+  background: var(--cobalt-2);
 }
 .btn-navy {
   background: var(--navy);
@@ -465,8 +467,8 @@ textarea {
   border-radius: 0;
   display: grid;
   place-items: center;
-  background: var(--butter);
-  color: var(--navy);
+  background: var(--cobalt);
+  color: #fff;
 }
 .release-play .play-glyph:not(.is-playing) {
   translate: 8% 0;
@@ -512,7 +514,8 @@ textarea {
 /* ---------- merch band ---------- */
 
 .merch {
-  background: var(--butter);
+  background: var(--cobalt);
+  color: #fff;
 }
 .merch-inner {
   max-width: var(--max);
@@ -811,7 +814,7 @@ textarea {
   gap: 0.5rem 1.5rem;
 }
 .footer-links a:hover {
-  color: var(--butter);
+  color: var(--sky-2);
 }
 .footer-legal {
   margin: 0;
@@ -839,8 +842,8 @@ textarea {
   height: 2.6rem;
   border-radius: 0;
   border: 0;
-  background: var(--navy);
-  color: var(--butter);
+  background: var(--cobalt);
+  color: #fff;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -968,7 +971,7 @@ textarea {
   color: var(--navy-2);
 }
 .ig-on-dark a:hover {
-  color: var(--butter);
+  color: var(--sky-2);
 }
 .ig-on-dark .ig-label {
   color: #a9b8d6;

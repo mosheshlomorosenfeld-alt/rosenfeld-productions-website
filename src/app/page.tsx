@@ -86,7 +86,7 @@ export default function Page() {
             <p>New songs, studio clips and behind-the-scenes, before anywhere else.</p>
             <div className="join-actions">
               {site.whatsapp && (
-                <Ext href={site.whatsapp} className="btn btn-butter">
+                <Ext href={site.whatsapp} className="btn btn-cobalt">
                   Join the WhatsApp channel
                 </Ext>
               )}
@@ -94,7 +94,7 @@ export default function Page() {
                 <Ext
                   key={a.handle}
                   href={instagramUrl(a.handle)}
-                  className={`btn ${i === 0 && !site.whatsapp ? 'btn-butter' : 'btn-line'}`}
+                  className={`btn ${i === 0 && !site.whatsapp ? 'btn-cobalt' : 'btn-line'}`}
                 >
                   Follow @{a.handle}
                 </Ext>

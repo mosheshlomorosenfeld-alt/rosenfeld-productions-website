@@ -83,7 +83,7 @@ export function Hero() {
         </h1>
         <div className="hero-actions">
           <button
-            className="btn btn-butter"
+            className="btn btn-cobalt"
             onClick={() => toggle(featuredIndex)}
             aria-pressed={isFeaturedPlaying}
           >
