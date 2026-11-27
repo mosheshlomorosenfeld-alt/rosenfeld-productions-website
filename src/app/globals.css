@@ -177,7 +177,7 @@ textarea {
   background: var(--navy);
   color: var(--cloud);
   padding: 0.4rem 0.95rem;
-  border-radius: 99px;
+  border-radius: 0;
   font-weight: 600;
 }
 .nav-cta:hover {
@@ -275,7 +275,7 @@ textarea {
   gap: 0.6rem;
   min-height: 3rem;
   padding: 0 1.35rem;
-  border-radius: 99px;
+  border-radius: 0;
   font-weight: 600;
   font-size: 1rem;
   text-decoration: none;
@@ -373,7 +373,7 @@ textarea {
   bottom: 0.9rem;
   width: 3.25rem;
   height: 3.25rem;
-  border-radius: 50%;
+  border-radius: 0;
   display: grid;
   place-items: center;
   background: var(--butter);
@@ -652,7 +652,7 @@ textarea {
   display: block;
   padding: 0.45rem 0.95rem;
   border: 1px solid var(--rule);
-  border-radius: 99px;
+  border-radius: 0;
   background: #fff;
   font-size: 0.95rem;
   transition: background-color 0.15s, border-color 0.15s;
@@ -753,7 +753,7 @@ textarea {
 .player-btn {
   width: 2.6rem;
   height: 2.6rem;
-  border-radius: 50%;
+  border-radius: 0;
   border: 0;
   background: var(--navy);
   color: var(--butter);
@@ -815,7 +815,7 @@ textarea {
 .player-next {
   background: none;
   border: 1px solid var(--rule);
-  border-radius: 99px;
+  border-radius: 0;
   padding: 0.4rem 0.9rem;
   cursor: pointer;
   font-size: 0.9rem;
