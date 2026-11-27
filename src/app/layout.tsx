@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/anybody/wdth.css';
+import '@fontsource-variable/bodoni-moda/opsz.css';
 import '@fontsource-variable/instrument-sans/wdth.css';
 import './globals.css';
 import { AudioProvider } from '../components/AudioProvider';
 import { AudioPlayer } from '../components/AudioPlayer';
 
 export const metadata: Metadata = {
-  title: 'Rosenfeld Productions — Moshe Rosenfeld',
+  title: 'Moshe Rosenfeld — Mind Games, out now',
   description:
     'Music production, songwriting, vocals and event production by Moshe Rosenfeld, out of TABC Studio 1600 in New Jersey.',
   openGraph: {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: '#141852' };
+export const viewport: Viewport = { themeColor: '#cfe6f7' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
